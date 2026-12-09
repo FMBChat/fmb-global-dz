@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <title>Communauté Sitecase</title>
+  <style>
+    :root{
+      --bg:#070b16;--panel:rgba(255,255,255,.08);--panel2:rgba(255,255,255,.12);
+      --text:#f7f9ff;--muted:#aab2c8;--line:rgba(255,255,255,.12);
+      --blue:#4da3ff;--violet:#7a5cff;--green:#4ee0b5;--shadow:0 24px 80px rgba(0,0,0,.35)
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{
+      margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;
+      color:var(--text);background:
+      radial-gradient(circle at 15% 8%,rgba(77,163,255,.20),transparent 28%),
+      radial-gradient(circle at 86% 18%,rgba(122,92,255,.18),transparent 26%),
+      radial-gradient(circle at 50% 92%,rgba(78,224,181,.12),transparent 30%),var(--bg);
+      min-height:100vh;overflow-x:hidden
+    }
+    body.light{--bg:#f5f7fb;--panel:rgba(255,255,255,.72);--panel2:#fff;--text:#0d1322;--muted:#5f6b82;--line:rgba(15,23,42,.10);--shadow:0 24px 70px rgba(30,50,90,.14)}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 32px));margin:auto}
+    nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(20px);background:rgba(7,11,22,.62);border-bottom:1px solid var(--line)}
+    body.light nav{background:rgba(245,247,251,.78)}
+    .navin{height:72px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800}
+    .logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,var(--blue),var(--violet));box-shadow:0 10px 30px rgba(77,163,255,.28)}
+    .iconbtn{width:42px;height:42px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer}
+    .hero{text-align:center;padding:88px 0 54px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-size:14px}
+    .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 6px rgba(78,224,181,.12)}
+    h1{font-size:clamp(48px,8vw,88px);line-height:.96;letter-spacing:-.055em;max-width:920px;margin:26px auto 22px}
+    .grad{background:linear-gradient(90deg,#7cc4ff,#8d7cff,#70e6c7);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{font-size:clamp(18px,2.2vw,24px);line-height:1.55;color:var(--muted);max-width:790px;margin:0 auto}
+    .buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 20px;border-radius:16px;border:1px solid var(--line);background:var(--panel);font-weight:750;transition:.2s}
+    .btn:hover{transform:translateY(-2px)} .btn.primary{border:none;background:linear-gradient(135deg,var(--blue),var(--violet));box-shadow:0 16px 34px rgba(77,163,255,.28)}
+    .stage{margin:58px auto 0;min-height:380px;border-radius:36px;border:1px solid var(--line);background:linear-gradient(180deg,var(--panel2),var(--panel));box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .mesh{position:absolute;inset:0;opacity:.23;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(to bottom,black,transparent)}
+    .orb{position:absolute;border-radius:50%;animation:float 7s ease-in-out infinite}.o1{width:140px;height:140px;left:10%;top:25%;background:radial-gradient(circle at 30% 30%,#c8e6ff,var(--blue))}
+    .o2{width:115px;height:115px;right:13%;top:17%;background:radial-gradient(circle at 30% 30%,#d7ceff,var(--violet));animation-delay:-2s}.o3{width:90px;height:90px;right:31%;bottom:14%;background:radial-gradient(circle at 30% 30%,#c5ffed,var(--green));animation-delay:-4s}
+    @keyframes float{50%{transform:translateY(-18px) rotate(6deg)}}
+    .demo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-2deg);width:min(560px,80%);padding:24px;border-radius:28px;background:rgba(10,16,32,.75);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(18px);box-shadow:0 28px 60px rgba(0,0,0,.32)}
+    body.light .demo{background:rgba(255,255,255,.82)} .dots{display:flex;gap:7px;margin-bottom:22px}.dots i{width:10px;height:10px;border-radius:50%;display:block}.dots i:nth-child(1){background:#ff6b6b}.dots i:nth-child(2){background:#ffd76b}.dots i:nth-child(3){background:#65df9b}
+    .demo-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.tile{padding:18px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid var(--line)}.chart{height:160px;display:flex;align-items:end;gap:9px}.bar{flex:1;border-radius:8px 8px 3px 3px;background:linear-gradient(to top,var(--violet),var(--blue));animation:pulse 2.7s ease-in-out infinite}.bar:nth-child(1){height:38%}.bar:nth-child(2){height:66%;animation-delay:-.4s}.bar:nth-child(3){height:50%;animation-delay:-.8s}.bar:nth-child(4){height:84%;animation-delay:-1.2s}.bar:nth-child(5){height:72%;animation-delay:-1.6s}@keyframes pulse{50%{filter:brightness(1.18);transform:translateY(-4px)}}
+    .mini{display:grid;gap:12px}.mini div{height:42px;border-radius:14px;background:linear-gradient(90deg,rgba(77,163,255,.22),rgba(122,92,255,.12))}
+    section{padding:52px 0}.section-head{max-width:760px;margin-bottom:28px}.section-head h2,.cta h2{font-size:clamp(32px,5vw,54px);letter-spacing:-.04em;margin:0 0 12px}.section-head p,.cta p{color:var(--muted);font-size:18px;line-height:1.65;margin:0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{padding:26px;border-radius:28px;background:var(--panel);border:1px solid var(--line);transition:.25s}.card:hover{transform:translateY(-5px);background:var(--panel2)}.badge{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(77,163,255,.25),rgba(122,92,255,.18));font-size:26px;margin-bottom:18px}.card h3{font-size:22px;margin:0 0 10px}.card p{color:var(--muted);line-height:1.6;margin:0}
+    .voices{display:grid;grid-template-columns:1fr 1fr;gap:16px}.quote{min-height:240px;display:flex;flex-direction:column;justify-content:space-between}.quote strong{font-size:clamp(28px,4vw,44px);letter-spacing:-.04em;line-height:1.06}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{padding:9px 12px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:rgba(255,255,255,.04)}
+    .meter{margin-top:14px;padding:13px 14px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.04)}.meter-top{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-bottom:9px}.track{height:8px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}.fill{height:100%;width:100%;background:linear-gradient(90deg,var(--blue),var(--violet),var(--green));border-radius:inherit;transform-origin:left;animation:grow 1.3s ease both}@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+    .cta{text-align:center;padding:36px;border-radius:34px;background:linear-gradient(135deg,rgba(77,163,255,.20),rgba(122,92,255,.18),rgba(78,224,181,.13));border:1px solid var(--line);box-shadow:var(--shadow)}.cta p{max-width:720px;margin:12px auto 24px}
+    footer{text-align:center;color:var(--muted);font-size:14px;padding:28px 0 44px}.reveal{opacity:0;transform:translateY(20px);transition:.65s}.reveal.visible{opacity:1;transform:none}
+    .community-card{position:relative;overflow:hidden;min-height:300px;display:grid;grid-template-columns:1.25fr .75fr;gap:18px;align-items:center}
+    .community-copy{position:relative;z-index:2}
+    .community-copy strong{display:block;margin-top:20px;font-size:clamp(32px,4.6vw,50px);letter-spacing:-.045em;line-height:1.03}
+    .community-sub{margin-top:18px!important;max-width:430px}
+    .community-flow{position:relative;min-height:230px}
+    .app-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:92px;height:92px;border-radius:27px;display:grid;place-items:center;font-size:27px;font-weight:900;background:linear-gradient(145deg,var(--blue),var(--violet));color:white;box-shadow:0 18px 45px rgba(77,163,255,.28);z-index:2}
+    .bubble{position:absolute;width:54px;height:54px;border-radius:18px;display:grid;place-items:center;font-size:22px;background:var(--panel2);border:1px solid var(--line);z-index:3;animation:bubbleMove 4.8s ease-in-out infinite}
+    .b1{left:4%;top:14%}.b2{right:1%;top:22%;animation-delay:-1.6s}.b3{left:10%;bottom:8%;animation-delay:-3.1s}
+    .flow-line{position:absolute;left:50%;top:50%;width:190px;height:190px;border:1px solid rgba(77,163,255,.30);border-radius:50%;transform:translate(-50%,-50%);animation:ringPulse 2.8s ease-out infinite}
+    .flow-line:after{content:"";position:absolute;inset:24px;border:1px dashed rgba(122,92,255,.34);border-radius:50%;animation:spin 12s linear infinite}
+    @keyframes bubbleMove{50%{transform:translateY(-9px) scale(1.04)}}
+    @keyframes ringPulse{50%{transform:translate(-50%,-50%) scale(1.08);opacity:.55}}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @media(max-width:800px){
+      .community-card{grid-template-columns:1fr;min-height:auto}
+      .community-flow{min-height:210px}
+      .grid,.voices{grid-template-columns:1fr}.hero{padding-top:66px}.stage{min-height:330px}.demo-grid{grid-template-columns:1fr}.mini{display:none}}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+
+<header class="hero wrap">
+  <div class="eyebrow"><span class="dot"></span> Mieux ensemble</div>
+  <h1>Cette app grandit avec <span class="grad">tes idées.</span></h1>
+  <p class="lead">Sitecase ne doit pas seulement être conçu pour la communauté, mais avec elle. S'il te manque quelque chose, si quelque chose te dérange ou si tu as une nouvelle idée : dis-le-nous. Chaque voix compte.</p>
+  <div class="buttons">
+    <a class="btn primary mail-button" href="mailto:contact.bortmes@icloud.com?subject=Sitecase%20Feedback&body=Bonjour%20l%27%C3%A9quipe%20Sitecase%2C%0A%0AMon%20id%C3%A9e%20%2F%20mon%20retour%20%3A%0A%0A">✉️ Envoyer un retour</a>
+    <a class="btn" href="#mitmachen">Découvrir ↓</a>
+  </div>
+
+  <div class="stage reveal">
+    <div class="mesh"></div>
+    <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+    <div class="demo">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="demo-grid">
+        <div class="tile"><div class="chart"><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span></div></div>
+        <div class="mini"><div></div><div></div><div></div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="wrap reveal" id="mitmachen">
+  <div class="section-head">
+    <h2>Ce que tu peux apporter</h2>
+    <p>Les grandes fonctionnalités naissent souvent de petites observations. Une phrase suffit pour lancer quelque chose.</p>
+  </div>
+  <div class="grid">
+    <article class="card"><div class="badge">&#128161;</div><h3>Nouvelle idée</h3><p>Tu as une fonction en tête qui rendrait Sitecase meilleur ? Partage-la avec nous.</p></article>
+    <article class="card"><div class="badge">&#129517;</div><h3>Quelque chose te dérange</h3><p>Un parcours est confus, trop lent ou inutilement compliqué ? C'est exactement ce retour qui nous aide.</p></article>
+    <article class="card"><div class="badge">&#129513;</div><h3>Nouvelles possibilités</h3><p>Tu utilises le HTML d'une façon à laquelle nous n'avions pas pensé ? Montre-nous ton cas d'usage.</p></article>
+  </div>
+</section>
+
+<section class="wrap reveal">
+  <div class="voices">
+    <article class="card quote community-card">
+      <div class="community-copy">
+        <div class="eyebrow"><span class="dot"></span> Façonner ensemble</div>
+        <strong>Ta voix<br><span class="grad">fait avancer Sitecase.</span></strong>
+        <p class="community-sub">Les retours deviennent des idées. Les idées deviennent des améliorations.</p>
+      </div>
+      <div class="community-flow" aria-hidden="true">
+        <span class="bubble b1">&#128161;</span>
+        <span class="bubble b2">&#128172;</span>
+        <span class="bubble b3">&#9829;</span>
+        <span class="flow-line"></span>
+        <span class="app-core">&lt;/&gt;</span>
+      </div>
+    </article>
+    <article class="card">
+      <h3 style="margin-top:0">Chaque voix compte</h3>
+      <p style="color:var(--muted)">Toutes les idées ne sont pas réalisées tout de suite, mais chaque retour nous aide à mieux prioriser.</p>
+      <div class="meter"><div class="meter-top"><span>Idées</span><span>100%</span></div><div class="track"><div class="fill"></div></div></div>
+      <div class="meter"><div class="meter-top"><span>Retours</span><span>100%</span></div><div class="track"><div class="fill"></div></div></div>
+      <div class="meter"><div class="meter-top"><span>Communauté</span><span>100%</span></div><div class="track"><div class="fill"></div></div></div>
+    </article>
+  </div>
+</section>
+
+<section class="wrap reveal">
+  <div class="cta">
+    <div class="eyebrow">Nous t'écoutons</div>
+    <h2 style="margin-top:18px">Qu'améliorerais-tu ensuite ?</h2>
+    <p>Écris-nous directement. Qu'il s'agisse d'une fonction souhaitée, d'un bug, d'une idée de design ou d'une petite suggestion : ton retour peut contribuer à façonner la prochaine version de Sitecase.</p>
+    <a class="btn primary mail-button" href="mailto:contact.bortmes@icloud.com?subject=Sitecase%20Feedback&body=Bonjour%20l%27%C3%A9quipe%20Sitecase%2C%0A%0AJe%20souhaite%20partager%20le%20retour%20suivant%20%3A%0A%0A">✉️ Écrire un e-mail</a>
+  </div>
+</section>
+
+<footer class="wrap">Merci de rendre Sitecase meilleur avec nous. ♥</footer>
+
+<script>
+  document.querySelectorAll('.mail-button').forEach(button => {
+    button.addEventListener('click', function(event) {
+      const mailURL = this.getAttribute('href');
+      if (mailURL && mailURL.startsWith('mailto:')) {
+        window.location.href = mailURL;
+      }
+    });
+  });
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.14});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
